@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilal ❤️ Shasna Nikkah</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom, #fdf6f8, #f3e7ea);
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 520px;
+      margin: auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 1.2s ease-in-out;
+      position: relative;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      color: #b76e79;
+      font-size: 28px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .details {
+      margin: 20px 0;
+      animation: slideInLeft 1s ease-out 0.5s both;
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .details p {
+      animation: fadeInUp 0.8s ease-out 0.7s both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    a {
+      color: #b76e79;
+      text-decoration: none;
+      font-weight: bold;
+      animation: bounceIn 1s ease-out 1s both;
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    h3 {
+      animation: fadeIn 1s ease-out 1.2s both;
+    }
+    form {
+      animation: slideInUp 1s ease-out 1.4s both;
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input, select, button {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      transition: all 0.3s ease;
+    }
+    input:focus, select:focus {
+      border-color: #b76e79;
+      box-shadow: 0 0 5px rgba(183, 110, 121, 0.5);
+      transform: scale(1.02);
+    }
+    button {
+      background: #b76e79;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #a55d6a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #message {
+      animation: fadeIn 0.5s ease-out;
+    }
+    .floating-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      color: #b76e79;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="floating-hearts" id="hearts"></div>
+    <p>In the name of Allah, the Most Gracious, the Most Merciful</p>
+
+    <h1>BILAL ❤️ SHASNA</h1>
+
+    <div class="details">
+      <p><strong>Date:</strong> August 16, 2026</p>
+      <p><strong>Venue:</strong> Lavandis Convention Centre</p>
+      <p><strong>Hijri Date:</strong> 3 Rabi Al-Awwal 1448</p>
+    </div>
+
+    <a href="https://maps.app.goo.gl/WctfaLUufi15i1Es9" target="_blank">📍 View Location</a>
+
+    <h3>RSVP</h3>
+    <form id="rsvpForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="number" id="guests" placeholder="Number of Guests" required>
+      <select id="attending">
+        <option value="Yes">Attending</option>
+        <option value="No">Not Attending</option>
+      </select>
+      <button type="submit">Submit RSVP</button>
+    </form>
+
+    <p id="message"></p>
+
+    <p><a id="whatsappShare" href="#">📲 Share on WhatsApp</a></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyjGVlwbGa3XT1QX55EEW4P6pXhGoQvyn4qYZy6fyafKyalVf1sVo3HrtE6VSuicCbNIw/exec";
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const guests = document.getElementById('guests').value;
+      const attending = document.getElementById('attending').value;
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify({ name, guests, attending }),
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then(() => {
+        document.getElementById('message').innerText = "✅ RSVP submitted!";
+        form.reset();
+      })
+      .catch(() => {
+        document.getElementById('message').innerText = "❌ Error";
+      });
+    });
+
+    // WhatsApp share
+    const shareText = `Bilal & Shasna Nikkah 💍\n📍 Lavandis Convention Centre\nhttps://maps.app.goo.gl/WctfaLUufi15i1Es9\n${window.location.href}`;
+    document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+      heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+      document.getElementById('hearts').appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 1000);
+  </script>
+</body>
+</html>
