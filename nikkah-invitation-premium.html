@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikkah Invitation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 0.5em;
+        }
+        .date {
+            font-size: 1.5em;
+            color: #8e44ad;
+            margin: 0.5em;
+        }
+        .location {
+            font-size: 1.2em;
+            color: #2980b9;
+            margin: 0.5em;
+        }
+        .countdown {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        .rsvp {
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        a {
+            text-decoration: none;
+            color: #e74c3c;
+        }
+    </style>
+    <script>
+        // Countdown Timer
+        function startCountdown() {
+            const countDownDate = new Date('August 16, 2026 00:00:00').getTime();
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById('countdown').innerHTML = days + 'd ' + hours + 'h ' + minutes + 'm ' + seconds + 's ';
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById('countdown').innerHTML = 'The event has started!';
+                }
+            }, 1000);
+        }
+        window.onload = startCountdown;
+    </script>
+</head>
+<body>
+    <h1>Nikkah Invitation</h1>
+    <div class="date">For Bilal & Shasna</div>
+    <div class="date">August 16, 2026</div>
+    <div class="location">Lavandis Convention Centre</div>
+    <div class="countdown" id="countdown"></div>
+    <div class="rsvp">
+        <button onclick="location.href='mailto:rsvp@example.com'">RSVP</button>
+    </div>
+    <div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Lavandis+Convention+Centre">Get Directions</a>
+    </div>
+    <div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nikkah+of+Bilal+and+Shasna&dates=20260816T000000Z/20260816T235959Z&details=Join+us+for+the+nikkah+ceremony.&location=Lavandis+Convention+Centre">Add to Calendar</a>
+    </div>
+</body>
+</html>
